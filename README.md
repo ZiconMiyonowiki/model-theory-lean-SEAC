@@ -1,7 +1,7 @@
 # SEAC 的 Lean 形式化
 
 本项目研究复指数映射的强指数代数闭性。给定不可约、加法自由、乘法自由、rotund 的闭子簇
-$V \subseteq \mathbb{G}_a^n \times \mathbb{G}_m^n$ 和乘法平移 $a\in (\mathbb{C}^\times)^n$，寻找 $(z,a\exp z)\in V$ 上的泛点。这里 $n>0$，$p$ 表示加法投影的 Zariski 闭包维数。
+$V \subseteq \mathbb{G}_a^n \times \mathbb{G}_m^n$ 和乘法平移 $a\in (\mathbb{C}^\times)^n$，寻找 $(z,a\exp z)\in V$ 上的泛点。这里 $n>0$，$p$ 表示加法投影的 Zariski 闭包维数。目前只给出了几种特殊情况，而已经过形式化的包括对任意n，p=n与p=1的情况。
 
 ## 已核验的结论
 
