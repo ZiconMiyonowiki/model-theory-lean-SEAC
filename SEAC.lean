@@ -1,11 +1,11 @@
 import EACOMA
-import SEAC.Ideal
+import SEAC.CurveIdeal
 import SEAC.HeightRelative
 
 /-!
 # Strong exponential-algebraic closedness with parameters
 
-The public geometric conclusion is `SEAC.Strong`. The dominant
-projection theorem is `SEAC.seac_dominant`. All external mathematical
+The public geometric conclusion is `SEAC.Strong`. The two end cases
+are `SEAC.seac_dominant` and `SEAC.seac_curve`. All external mathematical
 inputs are explicit theorem arguments.
 -/
