@@ -1,0 +1,1354 @@
+% Standalone manuscript. Compile twice with pdfLaTeX.
+% Supply the actual author details before submission. Empty fields are suppressed.
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAddress}{}
+\newcommand{\AuthorEmail}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=29mm,right=29mm,top=28mm,bottom=29mm,headheight=15pt,headsep=7mm,footskip=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\linespread{1.055}
+\usepackage{booktabs,tabularx,array,enumitem,fancyhdr,etoolbox,xcolor}
+\usepackage{titlesec}
+\definecolor{linkink}{RGB}{18,64,92}
+\definecolor{muted}{RGB}{71,86,96}
+\usepackage[unicode,colorlinks,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Strong exponential-algebraic closedness for one-dimensional and dominant additive projections},pdfauthor={\AuthorName},
+ pdfsubject={Strong exponential-algebraic closedness for the complex exponential function},
+ pdfkeywords={complex exponentiation, Schanuel, rotund varieties, generic points, Lean}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Generic exponential points and additive projections}
+\fancyhead[R]{\small\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{3.1ex plus .5ex minus .5ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.5ex plus .4ex minus .3ex}{.8ex}
+\setlist{itemsep=.22em,topsep=.4em,parsep=0pt,leftmargin=1.85em}
+\setlist[enumerate]{label=\textup{(\roman*)}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\G}{\mathbb G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Ga}{\G_{\mathrm a}}
+\newcommand{\Gm}{\G_{\mathrm m}}
+\newcommand{\td}{\operatorname{trdeg}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\lin}{\operatorname{span}_{\Q}}
+\newcommand{\ph}{\varphi}
+\newcommand{\D}{\mathcal D}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\scineq}{\textup{(SC)}}
+\newcommand{\seacurl}{https://github.com/ZiconMiyonowiki/model-theory-lean-SEAC}
+\newcommand{\eacurl}{https://github.com/ZiconMiyonowiki/model-theory-lean-EAC21}
+\newcommand{\seacsha}{54f48db62e7fa84fed54fb173f8b85371315cd31}
+\newcommand{\eacsha}{f427906ba88a5a2e535999bd12ed0492c3d7d4d3}
+\newcommand{\leanref}[2]{\href{\seacurl/blob/\seacsha/SEAC/#1.lean}{\texttt{#2}}}
+\newcommand{\authorblock}{%
+  \ifdefempty{\AuthorName}{}{\par\medskip{\large\AuthorName\par}}%
+  \ifdefempty{\AuthorAddress}{}{\small \AuthorAddress\par}%
+  \ifdefempty{\AuthorEmail}{}{\small\texttt{\AuthorEmail}\par}}
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\LARGE\bfseries Strong exponential-algebraic closedness for\\[.2em]
+one-dimensional and dominant additive projections\par}
+\authorblock
+\end{center}
+
+\begin{abstract}
+Let \(V\subseteq\Ga^n\times\Gm^n\) be an irreducible free rotund variety over
+\(\C\). Using Schanuel's inequality, we prove that \(V\) contains a point of the
+complex exponential graph generic over any prescribed field of finite
+transcendence degree containing the defining coefficients, provided the
+additive projection has one-dimensional image or is dominant. There is no
+restriction on \(n\), and multiplicative translates are allowed. In the curve
+case a local count of simple zeros dominates a polylogarithmic bound for
+solutions in a fixed finite-dimensional rational vector space. In the
+dominant case we bound the heights of rational directions of exceptional
+affine spaces and construct solutions near a dilated integer grid. The two
+arguments also give the result for critical flags with successive rank
+increments at most two.
+\end{abstract}
+
+\section{The generic point problem}\label{s:intro}
+
+Consider the complex equation
+\begin{equation}\label{eq:example}
+                 \exp(u e^u)=e^u+2 .
+\end{equation}
+The real number \(u=\log 2\) is a solution. Can we choose a solution for which
+\(u\) and \(e^u\) are algebraically independent, even after prescribing
+finitely many complex parameters? This question concerns a single point
+and all polynomial relations over a given field at once. Zariski density
+alone only allows us to exclude finitely many proper closed sets at a time.
+We give an affirmative answer as one instance of strong
+exponential-algebraic closedness (SEAC).
+
+\subsection{Notation and theorem}
+All varieties are over \(\C\). Put \(\T_n=\Gm^n\) and \(G_n=\Ga^n\times\T_n\).
+In \((z,y)\in G_n\), \(z\) denotes the additive and \(y\) the multiplicative
+coordinates. Exponentiation and multiplication act coordinatewise.
+Put \(\tau=2\pi i\).
+For a rational row space \(I\leq\Q^n\) of rank \(r\), choose a matrix \(M\)
+whose rows form an integral basis of \(I\cap\Z^n\). Write
+\[
+ \ph_I(z,y)=(Mz,y^M),\qquad
+ y^m=\prod_{j=1}^n y_j^{m_j},\qquad
+ d_V(I)=\dim\overline{\ph_I(V)} .
+\]
+Here \(y^M\) lists the monomials indexed by the rows of \(M\). Changing
+basis composes \(\ph_I\) with an automorphism. Closures are Zariski closures.
+The same row acts on both sets of coordinates.
+
+An irreducible closed subvariety \(V\subseteq G_n\) is \emph{free} if
+\(mz\) and \(y^m\) are both nonconstant on \(V\) for every
+\(0\ne m\in\Z^n\). It is \emph{rotund} if \(d_V(I)\geq\dim I\) for every \(I\).
+Write \(d=\dim V\), \(X=\overline{\pi_{\rm a}(V)}\) and \(p=\dim X\), where
+\(\pi_{\rm a}\) is the additive projection. Thus \(d\ge n\) and
+\(1\le p\le n\) under these hypotheses when \(n>0\).
+
+We use the following form of Schanuel's inequality, cited from
+OpenAI~\cite{OAI}. For any \(\Q\)-linearly independent complex numbers
+\(w_1,\ldots,w_s\),
+\[\tag{SC}
+       \td_{\Q}\Q(w_1,\ldots,w_s,e^{w_1},\ldots,e^{w_s})\ \geq\ s .
+\]
+We keep this input explicit throughout.
+
+\begin{theorem}\label{th:main}
+Assume \scineq. Let \(n\ge1\), let \(V\subseteq G_n\) be closed,
+irreducible, free and rotund, and fix \(a\in\T_n(\C)\).
+Suppose \(p=1\) or \(p=n\).
+Let \(F\subseteq\C\) be a field of finite transcendence degree over
+\(\Q\) containing the coordinates of \(a\) and the coefficients of
+defining equations for \(V\). Then some \(z\in\C^n\) satisfies
+\begin{equation}\label{eq:goal}
+      (z,a e^z)\in V,\qquad \td_F F(z,a e^z)=d .
+\end{equation}
+\end{theorem}
+
+We call such a point \emph{generic over \(F\)}. Equivalently, each
+\(F\)-polynomial vanishing there vanishes identically on \(V\). Given
+any finite parameter set \(T\subset\C\), one may adjoin \(T\), the
+coefficients and \(a\) to \(\Q\). The resulting point has the same vanishing
+property over \(\Q(T)\) and has transcendence degree \emph{at least} \(d\)
+over \(\Q(T)\). Adding equations of a prescribed proper closed subset
+ensures the point avoids it. Repeating this with the coordinates of
+previous choices gives infinitely many distinct points.
+
+Call \(I\) \emph{critical} if \(d_V(I)=\dim I\), and \emph{proper critical}
+if also \(0<\dim I<n\). A rotund \(V\) is \emph{strict} if it has no proper
+critical space. We use flags from \(0\) to \(\Q^n\) whose interior members
+are critical. The final space is included even when \(d>n\). A flag is
+maximal if no critical space can be inserted.
+
+\begin{corollary}\label{cor:flags}
+Under the hypotheses on \(V,a,F\) and \scineq\ in Theorem~\ref{th:main},
+one may replace the condition on \(p\) by the existence of a maximal flag
+with successive rank increments at most two. In particular,
+\eqref{eq:goal} holds for \(n\le2\), and for \(n=3\) in the presence of a
+proper critical space.
+\end{corollary}
+
+\subsection{Two examples}
+\begin{example}\label{ex:line}
+Consider the surface
+\[
+             z=(u,tu),\qquad y=(t,t+2),\qquad t\ne0,-2 .
+\]
+It is closed in \(G_2\), and its additive projection is dominant.
+For a nonzero row \((a_1,a_2)\), the character \(t^{a_1}(t+2)^{a_2}\)
+is nonconstant, as its orders at \(0\) and \(-2\) show. The additive form
+\((a_1+a_2t)u\) varies freely over \(\C(t)\). Thus every rank-one image
+has dimension two, and the surface is free and strict. A graph point
+has \(t=e^u\) and satisfies \eqref{eq:example}. Genericity says exactly
+that \(u,e^u\) are algebraically independent over \(F\).
+
+For each rational \(t\ne0,-2\) the entire line parametrised by \(u\)
+lies in one fibre of \(\ph_{\Q(-t,1)}\). These lines have dense union.
+This explains why the proof must control which of them contain actual
+exponential points.
+\end{example}
+
+\begin{example}\label{ex:curve}
+For every \(n\ge1\) and every \(F\subseteq\C\) of finite transcendence
+degree over \(\Q\), there is a solution of
+\[
+              e^t+e^{t^2}+\cdots+e^{t^n}=t
+\]
+for which the \(n\) numbers \(t\) and \(e^{t^j}\), \(1\le j<n\), are
+algebraically independent over \(F\). Indeed, set
+\(t=\sum_i y_i\) and \(z_j=t^j\). The resulting variety is isomorphic
+to \(\T_n\) by the multiplicative projection, which gives multiplicative
+freedom and rotundity. Additive freedom follows from the independence
+of \(1,t,\ldots,t^n\). Its additive image is a curve. At a graph point
+the displayed \(n\) numbers recover \(y_n\) and all remaining coordinates.
+\end{example}
+
+\subsection{Relation to earlier work}
+The problem comes from Zilber's study of exponential fields~\cite{Zil}.
+In rank one, Mantova~\cite[Theorem 1.2]{Man} obtained the generic
+solution under \scineq. For one-dimensional additive image, Mantova
+and Masser~\cite[Theorem 1.1 and \S1.2]{MM} proved existence under
+additive freedom and discussed density of the projections. For
+dominant additive projection, Brownawell and Masser~\cite[Proposition 2]{BM}
+proved existence. Aslanyan, Kirby and Mantova~\cite[Theorem 5.1]{AKM}
+described solutions near period lattice points and obtained density
+in the variety.
+
+A result of D'Aquino, Fornasiero and Terzo~\cite{DFT} under \scineq\
+concerns varieties of dimension \(n\) defined over \(\overline{\Q}\)
+with both projections dominant. In our dominant case the multiplicative
+projection may have smaller dimension, as in Example~\ref{ex:line}.
+The defining coefficients and the prescribed parameters may be arbitrary
+complex numbers. Bays~\cite[Theorem 1.1 and Corollary 1.2]{Bays}
+studies the passage from exponential-algebraic closedness to SEAC
+under \scineq\ through a non-density condition on finitely generated
+groups. Our argument uses counts on specific sets of solutions. It
+allows the exceptional affine spaces themselves to have dense union.
+
+\subsection{Plan of the proof}
+For a strict variety of dimension \(n\), Section~\ref{s:uniform} places
+the nongeneric points on affine spaces with constant multiplicative
+coordinates. A \emph{single} open set works for all rational row
+spaces. On curves the exceptional additive coordinates then lie in a
+fixed rational vector space of finite dimension. Sections~\ref{s:finite}
+and~\ref{s:annuli} compare an upper bound for their number with a lower
+bound for simple zeros on annuli. With dominant additive projection,
+Section~\ref{s:height} bounds the number of possible directions and
+Section~\ref{s:grid} constructs a set of solutions avoiding them by
+polynomial interpolation. Section~\ref{s:assemble} treats critical
+spaces and excess dimension. Section~\ref{s:lean} records the precise
+scope of the accompanying formal proofs.
+
+In estimates we use the maximum norm unless another norm is specified.
+Constants may depend on the fixed variety, coefficients, base and open
+set, and are independent of the varying radius or grid size.
+
+\section[Exceptional fibres]{A uniform restriction on nongeneric points}\label{s:uniform}
+
+The map \((z,y)\mapsto(z,y/a)\) preserves all image dimensions and
+both freedom conditions. It is defined over \(F\) and takes the
+translated problem to the ordinary graph. Hence we take \(a=1\) until
+the end of the proof. We abbreviate \(\td_K K(b)\) to \(\td_K(b)\)
+and write \(\acl\) for relative algebraic closure in \(\C\).
+
+\subsection{Choosing the base once}
+\begin{lemma}\label{lm:base}
+Assume \scineq. For each \(F\) as in Theorem~\ref{th:main} there is
+a finite-dimensional \(\Q\)-vector space \(A\subset\C\) containing
+\(\tau\), with \(K=\acl\Q(A,e^A)\supseteq F\), such that for every
+finite tuple \(z\) of complex numbers
+\begin{equation}\label{eq:relative}
+    \td_K(z,e^z)\ \ge\
+    \dim_{\Q}\bigl((A+\lin\{z_i\})/A\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any finite-dimensional rational space \(B\) put
+\(\delta(B)=\td_{\Q}(B,e^B)-\dim_{\Q}B\).
+A basis suffices to compute the transcendence degree since the exponential
+of any rational combination is algebraic over the basis exponentials.
+Thus \scineq\ makes \(\delta(B)\) a nonnegative integer. Choose \(A\)
+minimising it among spaces containing \(\tau\) and a transcendence basis
+of \(F/\Q\). Then \(K\) contains \(F\) and has finite transcendence
+degree. Comparing \(A\) with \(A+\lin\{z_i\}\) and applying the tower
+formula gives \eqref{eq:relative}.
+\end{proof}
+
+At an exponential point \(b=(z,y)=(z,e^z)\) put
+\begin{equation}\label{eq:M}
+ M_b=\{m\in\Q^n:mz\in A\},\qquad r=\dim M_b,\qquad k=n-r .
+\end{equation}
+For an integral row \(m\), membership in \(M_b\) is equivalent to
+\(y^m\in e^A\), since \(\ker\exp=\tau\Z\subseteq A\).
+When \(d=n\), rank \(r=0\) already gives genericity over \(K\)
+by \eqref{eq:relative}. If \(r>0\), the fibre of \(\ph_{M_b}|_V\) at
+\(\ph_{M_b}(b)\) is defined over \(K\). Each of its irreducible components
+through \(b\) is defined over the algebraically closed field \(K\), hence
+has dimension at least \(k\). The next lemma treats all \(M_b\) on one open set.
+
+\subsection{Large fibres}
+We use the containment part of the horizontal weak Zilber--Pink
+theorem of Bays and Kirby~\cite[Theorem 11.4]{BK}. For a constructible
+family \(W_\lambda\subseteq U_0\times\T_s\) there is a finite list of
+nonzero integral characters of \(\T_s\) with the following property.
+If \(D\) is a component of \(W_\lambda\cap(U_0\times cH)\), where \(cH\)
+is a translate of a connected subtorus, and
+\[
+           \dim D>\dim W_\lambda-\operatorname{codim}_{\T_s}H ,
+\]
+one of the listed characters is constant on \(D\). Indeed, for each proper subgroup on the list in that theorem, choose
+a nonzero character trivial on it. This also works for the trivial subgroup.
+
+\begin{lemma}\label{lm:fibre}
+Let \(V\) be irreducible, free and strict, of dimension \(n\).
+There is a nonempty open \(U\subseteq V\) with the following property.
+For \(b=(z,y)\in U\), a rational row space \(M\) of rank \(0<r<n\),
+and any component \(D\) through \(b\) of the fibre of \(\ph_M|_V\)
+of dimension at least \(n-r\), one has
+\begin{equation}\label{eq:plane}
+                  D=(z+\ker_{\C}M)\times\{y\}.
+\end{equation}
+Here \(\ker_{\C}M\) is the common kernel of all rows of \(M\).
+\end{lemma}
+
+\begin{proof}
+We construct a finite tree of row spaces starting with \(J=0\).
+At a node \(J\) of rank \(j<n\), put \(U_0=V\) if \(j=0\).
+For \(0<j<n\), strictness gives \(d_V(J)\ge j+1\).
+Choose a nonempty open \(U_J\subseteq V\) on which the fibres of
+\(\ph_J|_{U_J}\) have dimension at most \(n-j-1\).
+
+Complete a basis of \(J\cap\Z^n\) to a unimodular matrix. With the
+first \(j\) multiplicative coordinates fixed, the remaining torus has
+dimension \(n-j\). Apply the preceding theorem to the family
+\begin{equation}\label{eq:family}
+        W_{L,c}=U_J\cap\{(x,w):x\in L,\ w^J=c\}
+\end{equation}
+viewed in \(\A^n\times\T_{n-j}\). Here \(L\) ranges over affine linear
+subspaces and \(c\) over \(\T_j\). This is a constructible family, using
+linear equations for \(L\). Lift each character on the finite list back
+to a row and adjoin it to \(J\) to form a child. Every child gains one
+rank. Stop at rank \(n\) and intersect all the opens \(U_J\) in the tree
+to obtain \(U\).
+
+For \(b,M,D\) as in the statement, put \(L=z+\ker_{\C}M\).
+Follow the tree keeping \(w^J\) constant on \(D\), initially vacuously.
+At a node of rank \(j<n\) take \(c=y^J\) and \(t=\dim(J\cap M)\).
+We claim that
+\begin{equation}\label{eq:dimension}
+                         \dim W_{L,c}\le n-1-t .
+\end{equation}
+For \(j=0\), an additive equation from \(M\) cuts \(V\) properly by
+freedom. For \(j>0\), the map \(x\mapsto Jx\) on \(L\) has image of
+dimension \(j-t\). Its fibres in \(W_{L,c}\) have dimension at most
+\(n-j-1\) by the choice of \(U_J\). Adding these bounds proves the claim.
+
+Imposing \(w^M=y^M\) on the residual torus cuts out a finite union of
+cosets of codimension \(r-t\). The set \(D\cap U_J\) is a component
+for one coset. Indeed, it is nonempty and open in \(D\), and any larger
+irreducible subset of the intersection would lie in the original
+\(\ph_M\)-fibre. Now
+\[
+            \dim D\ \ge n-r\ >\dim W_{L,c}-(r-t).
+\]
+If \(r=t\) this is impossible. Otherwise the finite list supplies a new
+character constant on \(D\cap U_J\), hence on \(D\). This remains true
+for the saturated row lattice at the child. Each of its characters has
+a positive power constant on \(D\), so has finite image and is constant
+by irreducibility. At rank \(n\) all multiplicative coordinates are fixed.
+The closed set \(D\subseteq L\times\{y\}\) has dimension at least
+\(\dim L=n-r\), giving equality.
+\end{proof}
+
+\begin{corollary}\label{cor:exception}
+On the fixed open of Lemma~\ref{lm:fibre}, every exponential point
+nongeneric over \(K\) has \(r>0\) and satisfies
+\[
+                (z+\ker_{\C}M_b)\times\{y\}\subseteq V,\qquad y\in K^n .
+\]
+For \(p=1\) every such point has \(z\in A^n\).
+\end{corollary}
+\begin{proof}
+For \(0<r<n\) apply the lemma to a component through the point.
+Its multiplicative image is a singleton defined over \(K\).
+For \(r=n\), \(z\in A^n\) gives the assertion directly. If \(p=1\)
+and \(0<r<n\), the irreducible curve \(X\) contains a line of rational
+direction. It must equal that line, on which a nonzero integral row
+is constant. This contradicts additive freedom.
+\end{proof}
+
+\section[Finite-rank solutions]{Solutions in a finite-dimensional rational space}\label{s:finite}
+
+We first isolate the arithmetic argument. It uses no transcendence
+hypothesis. Fix any finite-dimensional rational space \(A\subset\C\)
+containing \(\tau\), and let \(Y=\overline{\pi_{\rm m}(V)}\) denote the
+multiplicative image closure.
+
+\begin{proposition}\label{prop:finite}
+Let \(V\subset G_n\) be irreducible, free and strict of dimension \(n\).
+There is a nonempty open \(U_A\subseteq V\) such that, for \(R\ge2\),
+\[
+  \#\{z\in A^n:\norm z\le R,\ (z,e^z)\in U_A\}
+          \ \ll\ (1+\log R)^C .
+\]
+If \(\dim Y<n\), the set can be made empty for all \(R\).
+\end{proposition}
+
+\subsection{Two arithmetic inputs}
+Call a vanishing sum nondegenerate if no nonempty proper subsum vanishes.
+We use the following single-equation results.
+
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item For polynomials \(P_i\) and complex linear forms \(\ell_i\) in
+\(b\) variables, consider the rational solutions of
+\(\sum_i P_i(q)\exp(\ell_i(q))=0\).
+Let \(E\subseteq\Q^b\) be the space where all \(\ell_i\) are equal.
+For a fixed rational projection with kernel \(E\), the images of the
+nondegenerate solutions have a common denominator
+\cite[Theorem 1.1]{Gun}.
+\item Given polynomials \(P_i\) and characters
+\(\chi_i:\Z^b\to\C^\times\), put
+\(H=\{v:\chi_i(v)=\chi_j(v)\text{ for all }i,j\}\).
+Every nondegenerate integral solution \(u\) of
+\(\sum_i P_i(u)\chi_i(u)=0\) satisfies
+\begin{equation}\label{eq:laurent}
+             \min_{v\in H}\norm{u-v}\ll \log(2+\norm u) .
+\end{equation}
+This is Laurent's theorem~\cite[Théorème 1(ii)]{Lau} in the form
+of~\cite[Theorem 1.2(ii)]{Gun}. For \(u=0\) choose \(v=0\).
+\end{enumerate}
+
+With constant coefficients in (B), translation by \(H\) preserves
+nondegeneracy and the equation. A representative of least norm \(B\)
+in any solution coset satisfies \(B\ll\log(2+B)\). Thus there are only
+finitely many such cosets. This also recovers the constant-coefficient
+case~\cite[Théorème 1(i)]{Lau}.
+
+\subsection{A consequence of strictness}
+For a support \(S\subset\Z^n\), its differences are the rows
+\(\nu-\mu\) with \(\nu,\mu\in S\).
+\begin{lemma}\label{lm:twist}
+Under the hypotheses of Proposition~\ref{prop:finite}, no nonzero
+\(v\in\Z^n\) has the property that
+\((z,y t^v)\in V\) for every \(t\in\C^\times\) and every \((z,y)\) in
+a dense subset of \(V\), where \(t^v=(t^{v_i})_i\).
+\end{lemma}
+\begin{proof}
+For \(n>1\), the row space \(v^\perp\) has rank \(n-1\) and its
+map \(\ph_{v^\perp}\) is constant on each of these one-dimensional
+orbits. The image has dimension at most \(n-1\), contrary to strictness.
+For \(n=1\) the additive projection would have zero-dimensional image,
+contrary to freedom.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Fix a rational basis \(\omega=(\tau,\omega_1,\ldots,\omega_\ell)^t\)
+of \(A\). Each \(z\in A^n\) has a unique expression \(Q\omega\) with
+\(Q\in\operatorname{Mat}_{n,\ell+1}(\Q)\).
+
+\smallskip\noindent
+\emph{The case \(\dim Y<n\).}
+Choose a nonzero Laurent polynomial with the fewest terms vanishing
+on \(Y\). Exclude the zeros of all its nonempty proper subsums.
+This leaves a nonempty open in \(V\). Translate the support by one of
+its elements and complete a basis of the saturated lattice of differences
+to a unimodular matrix. In the resulting coordinates the equation uses
+only the first \(b\) multiplicative coordinates and its differences span
+\(\Q^b\), with \(b>0\). Write \(Q_0\) for the corresponding \(b\) rows
+of the transformed matrix \(Q\).
+
+In (A) the phases are \(\nu Q_0\omega\). Their common equality space
+is zero, since the differences span and the entries of \(\omega\) are
+rationally independent. Thus \(NQ_0\) is integral for one fixed \(N>0\).
+Apply the constant-coefficient consequence of (B) with variables
+\(NQ_0\) and characters \(D\mapsto\exp(\nu D\omega/N)\).
+A fixed nonzero support difference has constant character value on
+each of finitely many cosets. Multiplicative freedom makes each such
+level set proper. Removing them gives the empty-set assertion.
+
+\smallskip\noindent
+\emph{The case \(\dim Y=n\).}
+Choose finitely many equations for \(V\), gathering like powers of \(y\).
+Discard terms whose coefficients vanish identically on \(V\). In
+\(\C(V)\) partition each remaining sum into minimal vanishing subsums
+\begin{equation}\label{eq:joint}
+               \sum_{\nu\in S_j} P_{j,\nu}(z)y^\nu=0 .
+\end{equation}
+Shrink to a nonempty open where all of these sums are nondegenerate.
+The differences from all \(S_j\) \emph{together} span \(\Q^n\). Otherwise
+a nonzero integral column \(v\) annihilates all of them. Substituting
+\(y t^v\) multiplies each subsum by a common factor, and all discarded
+coefficients remain zero. This contradicts Lemma~\ref{lm:twist}.
+
+For each \(j\), use (A) with phases \(\nu Q\omega\) and a projection
+of kernel
+\[
+ E_j=\{Q:(\nu-\mu)Q\omega=0\ \text{for all }\nu,\mu\in S_j\}.
+\]
+The intersection of the \(E_j\) is zero. The combined rational linear
+map has a rational left inverse, so a single integer \(N>0\) clears all
+entries of \(Q\). Write \(D=NQ\). Apply (B) separately to each
+\eqref{eq:joint}, substituting \(z=D\omega/N\). We obtain integral
+matrices \(D'_j\) such that
+\begin{equation}\label{eq:approx}
+ \norm{D-D'_j}\ll\log(2+\norm D),\qquad
+ (\nu-\mu)D'_j\omega\in N\tau\Z\quad(\nu,\mu\in S_j).
+\end{equation}
+The matrices \(D'_j\) may differ. For each indicated difference the
+row \((\nu-\mu)D'_j\) vanishes outside its first entry. Select \(n\)
+independent differences from the union, use the corresponding estimate
+in \eqref{eq:approx} for each row, and invert the resulting fixed
+\(n\times n\) matrix. All columns of \(D\) except the first are
+\(O(\log(2+\norm D))\).
+
+The identity \(D\omega=Nz\) now controls the first column as well.
+For \(\norm z\le R\) we obtain
+\[
+              \norm D\ll R+\log(2+\norm D),\qquad \norm D\ll R .
+\]
+Consequently the last \(\ell\) columns admit
+\(O((1+\log R)^{n\ell})\) choices. The first column modulo \(N\)
+suffices to determine \(e^z\) once these columns are known. Finally,
+the multiplicative projection is generically finite. Over a nonempty
+open of \(Y\) its fibres have uniformly bounded cardinality. Taking
+the inverse image of that open completes the proof.
+\end{proof}
+
+\section{The curve case}\label{s:annuli}
+
+We give the analytic count needed to compare with
+Proposition~\ref{prop:finite}. The estimate applies inside a prescribed
+open of the whole variety, so it also excludes bad sets which project
+dominantly to the curve.
+
+\begin{proposition}\label{prop:curve}
+Suppose \(V\subseteq G_n\) is irreducible, free and strict of dimension
+\(n\) with \(p=1\). For every nonempty open \(U\subseteq V\), there
+are constants \(c,C>0\) such that for all sufficiently large \(T\)
+\[
+          \#\{z:\norm z\le CT,\ (z,e^z)\in U\}\ \ge cT .
+\]
+\end{proposition}
+
+\subsection{A Laurent equation over the curve}
+Let \(\mathcal C\) be the smooth projective model of \(X\), put
+\(E=\C(\mathcal C)\), and write \(h=(h_1,\ldots,h_n)\in E^n\) for
+the additive coordinates. The generic fibre of \(V\to X\) has dimension
+\(n-1\). Its prime ideal in the factorial ring \(E[Y_1^{\pm1},\ldots,Y_n^{\pm1}]\)
+is generated by an irreducible Laurent polynomial \(P\).
+Over an open of \(X\) this equation defines \(V\) in \(X\times\T_n\),
+by clearing finitely many denominators. We also restrict to where the
+model is an isomorphism. Choose a regular function vanishing on
+\(V\setminus U\) and nonzero in \(\C(V)\), lifting it to a Laurent
+polynomial \(Q\) over \(E\). Then \(P\nmid Q\).
+The support differences of \(P\) span \(\Q^n\), since a common
+annihilator would give the orbits excluded by Lemma~\ref{lm:twist}.
+
+Take a pole of some \(h_i\) and let \(u\) be the reciprocal of an
+algebraic local parameter there. For \(|u|\) large the punctured
+neighbourhood maps into the chosen open of \(X\). Write
+\[
+ h(u)=c_0u^e+O(|u|^{e-1}),\qquad c_0\in\C^n\setminus\{0\},\quad e\ge1 .
+\]
+For any Laurent polynomial \(B\) over \(E\) write
+\(B^\#(u)=B(e^{h(u)})\), evaluating the coefficients at \(u\) as well.
+
+Distinct exponentials \(e^{\nu h}\) are linearly independent over \(E\).
+Indeed, divide a shortest relation by one term, then differentiate.
+By minimality all the remaining normalised terms have zero derivative.
+This would give \(df/f=-d(mh)\) for some \(f\in E^\times\) and nonzero
+integral row \(m\). Additive freedom makes \(mh\) nonconstant.
+At one of its poles the right hand side has pole order at least two,
+whereas a logarithmic differential has at most a simple pole. Identities
+between the differentials on the local chart are identities on
+\(\mathcal C\).
+
+\subsection{The mass of zeros}
+Multiply \(P\) by a monomial so that \(0\) belongs to its support \(S\).
+Set
+\[
+        H(v)=\max_{\nu\in S}\Re\bigl((\nu c_0)v^e\bigr),\qquad
+        \kappa=\frac{e}{2\pi}\int_0^{2\pi}H(e^{i\theta})\,d\theta .
+\]
+Since \(S\) contains \(0\) and its differences span, \(H\) is nonnegative
+and positive on an arc of the unit circle. In particular \(\kappa>0\).
+
+\begin{lemma}\label{lm:mass}
+As \(R\to\infty\),
+\begin{equation}\label{eq:mass}
+ \sum_{R<|u|\le2R}\ord_u P^\#
+            =\kappa(2^e-1)R^e+o(R^e).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Group the terms whose exponents have the same principal part at the
+pole, meaning all their positive powers of \(u\). Factoring out the
+exponential of each principal part gives
+\(\sum_j a_j(u)e^{p_j(u)}\), with distinct polynomials \(p_j\) having
+zero constant term. The \(a_j\) are meromorphic at infinity, and
+independence just proved ensures none vanishes identically.
+
+Exclude the finitely many rays on which the leading term of some
+\(p_i-p_j\) has zero real part. On compact sets in \(\C^\times\)
+off those rays the real parts of distinct phases at \(Rv\) differ
+by at least a positive multiple of \(R\). Each coefficient and its
+reciprocal grow at most polynomially. A single term dominates locally,
+giving uniform convergence there of
+\[
+           u_R(v)=R^{-e}\log|P^\#(Rv)|\ \longrightarrow\ H(v).
+\]
+This argument also handles ties at order \(e\) by using the first
+lower order at which the principal parts differ.
+
+The convergence holds in \(L^1_{\rm loc}(\C^\times)\).
+On a slightly larger compact annulus the triangle inequality gives a
+common upper bound \(M\) for \(u_R\) and \(H\). Cover a
+\(\delta\)-neighbourhood of the excluded rays in the smaller annulus by
+\(O(1/\delta)\) discs of radius \(O(\delta)\), with centres off all rays.
+For fixed \(\delta\) and large \(R\), the values of \(u_R\) at the centres
+are bounded below by \(-1\). The submean inequality bounds the integral
+of \(M-u_R\) on each disc by \(O(\delta^2)\). Off the discs use uniform
+convergence, then let \(\delta\downarrow0\).
+
+By the local factorisation of a holomorphic function,
+\((2\pi)^{-1}\Delta u_R\) is the zero measure with multiplicities at the
+points \(u/R\), scaled by \(R^{-e}\). For a smooth radial test function
+\(\phi(v)=\psi(|v|)\) supported away from zero, the limiting integral is
+\[
+  \frac1{2\pi}\int_{\C} H\Delta\phi\,dA
+               =\kappa e\int_0^\infty\psi(x)x^{e-1}\,dx .
+\]
+This follows by polar coordinates and two integrations by parts.
+Approximating the indicator of \((1,2]\) from above and below gives
+\eqref{eq:mass}, since the limiting radial measure has no boundary atoms.
+\end{proof}
+
+\subsection{Removing common zeros}
+The next estimate is the reason a count on the base curve gives
+control over an open in \(V\). The use of spaces of coefficient products
+keeps all column operations in a Wronskian constant over \(\C\).
+
+\begin{lemma}\label{lm:gcd}
+For relatively prime nonzero Laurent polynomials \(B,C\) over \(E\),
+\begin{equation}\label{eq:gcd}
+ \sum_{R<|u|\le2R}\min(\ord_u B^\#,\ord_u C^\#)=o(R^e).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply by monomials to get ordinary coprime polynomials with no
+coordinate factors. A nonzero element of \(E\) has no zeros or poles
+in sufficiently remote annuli, so we may take both degrees \(b,c\)
+positive. For \(m\ge b+c\) write \(L_m=\binom{m+n}{n}\).
+Inside the space of polynomials of degree at most \(m\) take
+\[
+        B E[Y]_{\le m-b}+C E[Y]_{\le m-c}.
+\]
+Its summands intersect in \(BC E[Y]_{\le m-b-c}\). Thus its dimension is
+\[
+       d_m=L_{m-b}+L_{m-c}-L_{m-b-c},\qquad
+       L_m-d_m=O(L_m/m^2)
+\]
+by a second finite difference. Choose a basis \(H_i\) from the
+monomial multiples of \(B,C\).
+
+Let \(E_j\) be the complex span of products of at most \(j\) coefficients
+of \(B,C\), including the empty product, and write \(e_j=\dim_\C E_j\).
+These dimensions grow at most polynomially, by counting monomials
+in a fixed number of generators. For fixed large \(m\) choose \(j\)
+with \(e_{j+1}\le(1+m^{-2})e_j\). Put
+\[
+          D=d_m e_j,\qquad M=L_m e_{j+1},\qquad
+          \frac{m(M-D)}D=O(1/m).
+\]
+Take bases \((\beta_l)\) of \(E_j\) and \((\gamma_l)\) of \(E_{j+1}\).
+
+The \(D\) functions \(\beta_l H_i^\#\) are complex-linearly independent
+by exponential independence and the two basis properties. Their
+Wronskian \(W\) with respect to \(u\) is nonzero. For instance, constant
+column reduction on germs gives distinct leading orders, whose
+Wronskian has a nonzero Vandermonde factor. At a common zero of
+order \(v=\min(\ord B^\#,\ord C^\#)\), each original function contains
+the local factor \((u-u_0)^v\). The triangular product rule for the
+Wronskian gives \(\ord_{u_0}W\ge Dv\).
+
+Each column comes from a constant linear combination of the \(M\)
+functions
+\[
+              \gamma_l e^{\alpha h},\qquad
+              \alpha\in\N^n,\quad |\alpha|_1\le m .
+\]
+Every nonzero determinant in the multilinear expansion uses \(D\)
+distinct indices. Extracting each selected exponential leaves entries
+meromorphic at infinity. Divide \(W\) by the product of the exponentials
+of \emph{all} \(M\) indices, repeated with their list multiplicities.
+The quotient \(W_*\) has the same zeros. In each term only the negatives
+of the omitted \(M-D\) phases remain, whence
+\[
+       \log|W_*(u)|\le C_0 m(M-D)|u|^e+O_{m,j}(\log|u|)
+\]
+with \(C_0\) independent of \(m,j\).
+
+Choose \(\rho\) large so \(W_*\) is holomorphic for \(|u|\ge\rho\)
+and has no zeros on the inner circle. Let \(J(x)\) be the circular
+mean of \(\log|W_*|\), and \(N(x)\) its number of zeros with multiplicity
+in \(\rho<|u|\le x\). By the argument principle \(xJ'(x)=N(x)+c_\rho\)
+off zero radii, with \(c_\rho\) the winding number on the inner circle.
+The means are continuous across each zero radius by local factorisation.
+Integration yields
+\[
+        (\log 2)N(2R)\le J(4R)-J(\rho)-c_\rho\log(4R/\rho).
+\]
+Divide by \(DR^e\) and first let \(R\to\infty\) with \(m,j\) fixed.
+The upper limit of the normalised sum in \eqref{eq:gcd} is at most
+\(C_1m(M-D)/D=O(1/m)\). Taking \(m\to\infty\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:curve}]
+Extend \(d/du\) on \(E\) to a derivation \(\D\) of the Laurent ring
+by \(\D Y_i=h_i'Y_i\). Then \((\D P)^\#=(P^\#)'\).
+If \(P\mid\D P\), its quotient belongs to \(E\), including the
+possibility of a zero quotient. Indeed \(\supp(\D P)\subseteq\supp P\),
+and the maximal weight in a product is the sum of the maximal weights
+for every linear weight. Comparing coefficients at two distinct
+exponents would again give \(df/f=-d(mh)\) for some nonzero \(m\),
+which is impossible. Thus \(P\) and \(Q\D P\) are coprime.
+
+Apply Lemma~\ref{lm:gcd} to this pair. Every simple zero lost to
+\(Q^\#=0\) contributes one to the common order. Each multiple zero of
+order \(j\ge2\) contributes at least \(j-1\), with \(j\le2(j-1)\).
+By Lemma~\ref{lm:mass}, at least a positive multiple of \(R^e\) distinct
+simple zeros remain. Their images are distinct since the model is an
+isomorphism on the chosen open and the chart uses a local parameter.
+They give points in \(U\) with \(\norm z\ll R^e\). Set \(T=R^e\).
+\end{proof}
+
+\subsection{Conclusion for a strict curve projection}
+Intersect the opens of Corollary~\ref{cor:exception} and
+Proposition~\ref{prop:finite}. On this open every point nongeneric
+over \(K\) has \(z\in A^n\). Proposition~\ref{prop:curve} provides at
+least \(cT\) points with \(\norm z\le CT\), of which at most
+\(O((1+\log T)^{C'})\) can have this property. Thus a point generic
+over \(K\), hence over \(F\), exists for every sufficiently large scale.
+
+\section[Heights and directions]{Heights of exceptional directions}\label{s:height}
+
+Assume now that \(V\) is strict, \(\dim V=n\), and \(p=n\). It follows that
+the multiplicative coordinates are algebraic over the additive ones.
+On the affine spaces in Corollary~\ref{cor:exception}, they are constant.
+Combining these facts bounds the number of possible directions at a
+given scale. This section handles \(z\in A^n\) at the same time, so
+the dominant case does not use Proposition~\ref{prop:finite}.
+
+\subsection{A bound for multiplicative relations}
+For a rational tuple \(q\) let \(H(q)\) be the maximum of \(2\) and
+the absolute numerators and positive denominators of its entries in
+lowest terms. For \(u\in(\C^\times)^s\) let
+\[
+       \mathcal R(u)=\lin\{m\in\Z^s:u^m\ \text{is a root of unity}\}.
+\]
+The following elementary bound allows arbitrary complex coefficients.
+
+\begin{lemma}\label{lm:height}
+For each \(i\le s\) fix a finite list of complex polynomials \(P(q,T)\).
+Suppose that for a rational tuple \(q\) each \(u_i\ne0\) satisfies
+one equation on its list with \(P(q,T)\not\equiv0\).
+Then \(\mathcal R(u)\) has a rational basis of integral vectors of norm
+at most \(C(1+\log H(q))^C\), with \(C\) depending only on the lists.
+\end{lemma}
+
+\begin{proof}
+Put \(H=H(q)\). The field generated by the fixed coefficients over
+\(\Q\) is finite over \(\Q(t)\) for some finite transcendence basis \(t\).
+Take the norm of each specialised polynomial down to \(\Q(t)\), keeping
+\(T\) indeterminate. Clearing a fixed denominator in \(t\) and bounded
+powers of the parameter denominators gives nonzero equations
+\begin{equation}\label{eq:integers}
+ R_i(t,u_i)=0,\qquad R_i\in\Z[t,T],\qquad
+ \deg R_i\le C,\qquad \norm{R_i}_{\rm coeff}\le C H^C .
+\end{equation}
+Here the norm is a determinant of fixed size in a fixed field basis.
+Remove any powers of \(T\), so that the first and last coefficients
+are nonzero.
+
+\smallskip\noindent
+\emph{Eliminating the transcendental part.}
+Put \(k_0=\overline{\Q}\) and \(L=k_0(t)(u)\). Its degree over \(k_0(t)\)
+is bounded. If \(t\ne\varnothing\), normalise \(\mathbb P^{|t|}_{k_0}\)
+in \(L\). The valuation at any prime divisor restricts to a prime
+divisor valuation on the base times a ramification index bounded by
+the degree. All nonzero coefficients in \eqref{eq:integers} have
+bounded orders there, by their degrees, including at infinity.
+The minimum valuation of terms in a vanishing sum is attained at
+least twice, so every \(\ord_D(u_i)\) is a uniformly bounded integer.
+
+Thus the rational kernel common to all the rows
+\((\ord_D(u_i))_i\) belongs to a finite collection of spaces.
+Its integral vectors are precisely those \(m\) with \(u^m\in k_0^\times\),
+since a rational function with no divisorial zeros or poles on a
+normal projective variety is constant. For \(t=\varnothing\) take the
+whole space. Choose for each possible kernel a fixed rational basis
+of integral vectors \(b_1,\ldots,b_v\) and put \(\alpha_j=u^{b_j}\).
+
+\smallskip\noindent
+\emph{Bounding the algebraic part.}
+Each \(\alpha_j\) has bounded degree and absolute logarithmic Weil
+height \(h(\alpha_j)\ll 1+\log H\). To see this, take all combinations
+of roots of the \(R_i(t,T)\) in an algebraic closure of \(k_0(t)\).
+Form the monic polynomial whose roots are the corresponding monomial
+values with exponent \(b_j\). It is symmetric in each set of roots.
+Clearing bounded powers of the leading and constant coefficients
+therefore gives a nonzero integer polynomial in \(t,T\) satisfying
+the same type of bounds as \eqref{eq:integers}. Since
+\(\alpha_j\in k_0\), every coefficient in the expansion in \(t\)
+vanishes at \(T=\alpha_j\). Any nonzero coefficient polynomial suffices.
+If \(a\) is its leading coefficient, \(a\alpha_j\) is an algebraic integer.
+The root bound gives \(|a|,|\sigma(a\alpha_j)|\ll H^C\) at every complex
+embedding \(\sigma\). Hence \(h(\alpha_j)\le h(a\alpha_j)+h(a)\ll1+\log H\).
+
+All the \(\alpha_j\) lie in one number field \(L_0\) of bounded degree.
+Use the logarithmic vectors
+\[
+ \lambda(\alpha)=
+ \left(\frac{[L_{0,v}:\Q_v]}{[L_0:\Q]}\log|\alpha|_v\right)_v ,
+ \qquad \norm{\lambda(\alpha)}_1=2h(\alpha),
+\]
+where \(\Q_v\) denotes the completion below \(v\), with the usual
+normalisation. The identity is the product formula. Uniformly in
+\(L_0\), the distinct vectors in this group have a positive minimum
+separation. Indeed there are only finitely many algebraic numbers of
+bounded degree and height at most one, by the coefficient bounds for
+their primitive minimal polynomials. A height-zero element is a root
+of unity by applying this finiteness to all its powers. Apply the
+height gap to quotients.
+
+Choose a maximal rationally independent subset of the vectors
+\(\lambda(\alpha_j)\), of size \(a\). For any further vector take
+all combinations of these \(a+1\) vectors with coefficients in
+\(\{0,\ldots,B\}\). They lie in a real normed space of dimension
+at most \(a\) and in a ball of radius \(O(B(1+\log H))\).
+Disjoint balls of a fixed small radius about distinct vectors give
+at most \(C_1(1+B(1+\log H))^a\) possibilities by volume.
+For \(B=\lceil C_2(1+\log H)^a\rceil\) with \(C_2\) large, this is
+less than \((B+1)^{a+1}\). The resulting collision gives an integer
+relation with nonzero coefficient on the added vector. One relation
+for each extra vector gives a basis of the rational relation space.
+When \(a=0\) use the coordinate basis. Pulling these relations back
+through the \(b_j\) proves the assertion.
+\end{proof}
+
+\subsection{Applying the bound to affine spaces}
+For a nonzero rational column \(v\) and \(c\in\C^\times\) put
+\[
+ \begin{split}
+ Z_v&=\{(z,y)\in V:(z+tv,y)\in V\text{ for all }t\in\C\},\\
+ E_c&=\{(z,y)\in V:y_1=c\}.
+ \end{split}
+\]
+Both are proper closed sets. For \(Z_v\), compare powers of \(t\) in
+defining equations. If \(Z_v=V\) and \(n>1\), the projection for
+\(v^\perp\) has image of dimension at most \(n-1\), contradicting
+strictness. For \(n=1\) such a line would be the entire curve, against
+multiplicative freedom. Freedom also excludes \(E_c=V\).
+
+\begin{proposition}\label{prop:cover}
+On a fixed nonempty open \(U\subseteq V\), all exponential points
+nongeneric over \(K\) with \(\norm z\le R\), \(R\ge2\), lie in a union
+of at most \(C(1+\log R)^C\) sets of the form \(Z_v\) or \(E_c\).
+\end{proposition}
+\begin{proof}
+Use the open of Corollary~\ref{cor:exception}. Since the additive
+projection is generically finite, for each \(i\) we have a fixed
+polynomial \(P_i(z,T)\) with \(P_i(z,y_i)=0\) on \(V\) and leading
+coefficient nonzero on a further open.
+
+At a nongeneric point choose \(k=n-r<n\) additive coordinates \(x\)
+forming a basis modulo \(A\) of the span of the coordinates. After
+one of finitely many permutations write
+\begin{equation}\label{eq:param}
+       z=(x,Bx+Q\omega'+q_0\tau),\qquad
+       \omega'=(\omega_1,\ldots,\omega_\ell)^t ,
+\end{equation}
+with rational \(B,Q,q_0\), using the basis of \(A\) from
+Section~\ref{s:finite}. All \(x\) can vary freely in \(\C^k\)
+with \(y\) fixed, by Corollary~\ref{cor:exception}. Substitute
+\eqref{eq:param} into \(P_i(z,T)\) and compare coefficients of the
+free variables. Each coefficient vanishes at \(T=y_i\), and at least
+one is a nonzero polynomial in \(T\) after fixing the parameters.
+Indeed, specialising back to the original \(x\) gives a polynomial
+with nonzero leading coefficient. The same assertion holds for \(k=0\).
+
+Set \(H=H(B,Q,q_0)\) and \(\beta=e^{\omega'}\). Apply
+Lemma~\ref{lm:height} to \(u=(y,\beta)\), using the fixed linear
+equations for the \(\beta_j\). The first \(k\) entries of \(y\)
+together with \(\beta\) are multiplicatively independent modulo
+roots of unity. An integral product equal to a root of unity would
+give a rational combination of \(x,\omega'\) in \(\Q\tau\), which
+forces all coefficients to vanish. Thus the rows of
+\begin{equation}\label{eq:rowform}
+                            (-B,\ I_r,\ -Q)
+\end{equation}
+form a basis of \(\mathcal R(u)\). Indeed, clearing denominators
+in each row gives a torsion value by \eqref{eq:param}, and there are
+\(r\) independent rows. Normalising the bounded basis of
+Lemma~\ref{lm:height} on the middle \(r\) columns by Cramer's rule
+bounds \(H(B,Q)\) by \(C(1+\log H)^C\).
+
+Choose a common denominator \(D\) for \(B,Q\) of the same order of
+growth. Each coordinate of \(e^{Dq_0\tau}\) is a root of unity in
+the field generated by the fixed coefficients, the basis of \(A\),
+\(\beta\) and the \(y_i\). This field has uniformly bounded degree
+over a fixed purely transcendental extension of \(\Q\), by the
+specialised equations above. Its algebraic numbers therefore have
+bounded degree over \(\Q\), since a transcendence basis stays
+algebraically independent over \(\overline{\Q}\). Only finitely many
+roots of unity can occur. Thus the denominators in \(q_0\) divide
+a fixed multiple of \(D\).
+
+By \eqref{eq:param}, \(\norm{q_0}\ll (1+R)(1+\log H)^C\). Combining
+numerators and denominators gives
+\[
+        H\ll(2+R)(1+\log H)^C,\qquad \log H\ll 1+\log R .
+\]
+For the second bound absorb a factor \(H^{1/2}\) on the right for
+large \(H\). There are consequently only polylogarithmically many
+choices for \(B,Q\) and for \(q_0\) modulo \(\Z^r\).
+
+When \(k>0\), choose one nonzero rational direction
+\(v=(e_1,Be_1)\) for each \(B\) and undo the permutation.
+The point lies in \(Z_v\). When \(k=0\), \(Q\) and \(q_0\) modulo
+integers determine \(y\) completely, so it suffices to record the
+possible levels of the original \(y_1\). This proves the bound.
+\end{proof}
+
+\section[The dominant case]{The dominant case and a perturbed grid}\label{s:grid}
+
+We now seek a solution outside the sets of
+Proposition~\ref{prop:cover}. Three uniformities matter. The degrees
+of equations cutting out the exceptional sets must be bounded before
+the directions are known. The analytic construction must work at every
+chosen grid point. Finally the interpolation argument must allow
+arbitrary coefficients in the equations.
+
+\subsection{Projection of the exceptional sets}
+\begin{lemma}\label{lm:degree}
+After restricting to the inverse image of a fixed nonempty open
+\(\Omega\subseteq\A^n\), each \(Z_v\) and \(E_c\) projects into the
+zero set of a nonzero polynomial in \(z\) of degree at most a fixed \(D\).
+The projection \(V|_\Omega\to\Omega\) can be taken finite étale with
+\(V|_\Omega\) contained in any prescribed nonempty open of \(V\).
+\end{lemma}
+\begin{proof}
+Dominance, equality of dimensions and characteristic zero give the
+finite étale restriction. The complement of the prescribed open has
+image closure of dimension \(<n\), which we remove. We may take
+\(\Omega\) principal. After further restriction the finite algebra is free
+over the coordinate ring of \(\Omega\).
+
+Choose fixed Laurent equations for \(V\). Their coefficients in \(t\)
+after replacing \(z\) by \(z+tv\), as \(v\) varies, lie in a fixed
+finite-dimensional complex space of regular functions on \(V\).
+Include \(1,y_1\) in this space. Each exceptional set is contained in
+the zero set of a function \(f\) in the space which is nonzero on
+\(V\) as a rational function, by properness. The determinant of
+multiplication by \(f\) is nonzero over \(\C(z)\) because \(\C(V)\)
+is a field. It vanishes wherever \(f\) vanishes on some sheet of the
+finite étale map, by taking the product over that fibre. In a fixed
+module basis its entries are linear combinations of finitely many
+fixed rational functions of \(z\). A common denominator gives the
+required polynomial of uniformly bounded degree.
+\end{proof}
+
+\subsection{Actual points near the periods}
+\begin{lemma}\label{lm:periods}
+There are \(b\in\Z^n\setminus\{0\}\) and \(\eta>0\) such that, for all
+sufficiently large \(R\), each \(w\in\tau\Z^n\) with
+\(\norm{w-R\tau b}\le\eta R\) gives a point
+\[
+            (z,e^z)\in V|_\Omega,\qquad \norm{z-w}\ll\log R .
+\]
+The implied constant is uniform in \(w\).
+\end{lemma}
+\begin{proof}
+By finiteness each \(y_i\) and \(y_i^{-1}\) satisfies a monic
+polynomial over the coordinate ring of \(\Omega\). Choose \(\tau b\)
+where the leading homogeneous parts of the defining polynomial of
+the principal open and all denominators are nonzero. This is possible
+by Zariski density of \(\tau\Z^n\). For small fixed \(\eta\), the polydisc
+of radius \(4\eta R\) about \(R\tau b\) lies in \(\Omega\) for large
+\(R\), and all coefficients grow at most polynomially in \(R\).
+Indeed divide each polynomial by \(R\) to the power of its degree
+and use uniform convergence to its leading form on the rescaled disc.
+
+The polydisc is simply connected. Take a holomorphic sheet \(y(z)\)
+of the cover and a logarithm \(L(z)\) of \(y(z)\). Polynomial root
+bounds for the coordinates and their inverses give
+\(\norm{\Re L(z)}\ll\log R\).
+On the concentric polydisc of half the radius,
+\(\norm{DL}\ll(\log R)/R\), by the gradient estimate for harmonic
+functions in each variable and the Cauchy--Riemann equations.
+At each \(w\) we may change the logarithms by periods to make the
+imaginary parts there lie in \([-\pi,\pi]\). Thus \(\norm{L(w)}\ll\log R\)
+with the same derivative bound. For a sufficiently large constant \(C\),
+\(z\mapsto w+L(z)\) maps the closed polydisc of radius \(C\log R\)
+about \(w\) into itself and has Lipschitz constant at most \(1/2\).
+Its fixed point has \(e^z=y(z)\).
+\end{proof}
+
+\subsection{Interpolation after perturbation}
+\begin{lemma}\label{lm:grid}
+Fix \(n,D\ge1\). There is an integer \(b_0\ge1\) such that for all
+large \(m\) the following holds. Let
+\(\mathcal J_m=\{0,\ldots,m-1\}^n\) and suppose that
+\(\norm{x_j-j}\le m^{-b_0-1}\) for \(j\in\mathcal J_m\).
+For any \(s\) nonzero complex polynomials of total degree at most
+\(D\) with \(sD<m\), some \(x_j\) avoids the zeros of all of them.
+\end{lemma}
+\begin{proof}
+Let \(N=\binom{n+D}{n}\). The determinant of the evaluations of all
+monomials of degree at most \(D\) at \(N\) points is a fixed polynomial
+in their coordinates. Under perturbations of size \(\epsilon\le1\)
+of integral grid points it changes by at most
+\(C(m+1)^{b_0}\epsilon\) for some \(b_0\), by expanding the polynomial.
+A nonzero determinant on the integral grid has modulus at least one,
+so remains nonzero at the stated tolerance.
+
+For a fixed polynomial on the list consider all indices at which it
+vanishes on the perturbed grid. The corresponding evaluation matrix
+has rank \(<N\). By the minor estimate its unperturbed matrix also
+has rank \(<N\). A nonzero polynomial of degree at most \(D\) thus
+vanishes at those integral grid points. Take the product of one such
+polynomial for each list member. The product is nonzero and has
+degree \(<m\). It cannot vanish on \(\mathcal J_m\), by univariate
+interpolation successively in each coordinate. Any index where the
+product is nonzero works.
+\end{proof}
+
+\subsection{Conclusion for a strict dominant projection}
+In Lemma~\ref{lm:degree} prescribe the open of
+Proposition~\ref{prop:cover} and fix a degree bound \(D\ge1\).
+Take \(b_0\) from Lemma~\ref{lm:grid}. For a large integer \(m\), set
+\[
+      R=m^{b_0+5},\quad S=m^{b_0+3},\quad
+      w_j=\tau(Rb+Sj),\qquad j\in\mathcal J_m .
+\]
+Since \(Sm/R=1/m\), Lemma~\ref{lm:periods} supplies solutions \(z_j\)
+near all \(w_j\). They satisfy \(\norm{z_j}\le m^{b_0+6}\) for large \(m\).
+After the affine change of coordinates
+\[
+       x_j=\frac{z_j-\tau Rb}{\tau S},\qquad
+       \norm{x_j-j}\ll\frac{\log m}{m^{b_0+3}}\le m^{-b_0-1}
+\]
+for sufficiently large \(m\). The exceptional sets for radius
+\(m^{b_0+6}\) give \(s\ll(1+\log m)^C\) nonzero polynomials of degree
+at most \(D\), even after this invertible affine change. In particular
+\(sD<m\). Lemma~\ref{lm:grid} gives a solution avoiding all of them.
+Proposition~\ref{prop:cover} makes this solution generic over \(K\).
+
+The order of choices is useful here. The integer \(b_0\) depends only
+on the fixed degree bound and on \(n\). Neither the sizes of the
+coefficients nor the angles between the eventual directions enter
+the tolerance for the grid.
+
+\section[Critical spaces and slicing]{Critical spaces and excess dimension}\label{s:assemble}
+
+We now pass from the strict cases to the full statements. A point
+generic over a larger field is generic over every smaller field of
+definition. Accordingly the base may be enlarged by finitely many
+parameters at each stage.
+
+\subsection{A slice preserving every projection}
+\begin{lemma}\label{lm:slice}
+Suppose \(d>n\) and \(K_0=\acl F\). There is an algebraically closed
+extension \(K'\subseteq\C\) of \(K_0\) of finite transcendence degree
+and an irreducible \(V'\subset V\) over \(K'\) of dimension \(n\)
+with the following properties.
+\begin{enumerate}
+\item For every rational row space, the dimensions of its paired
+image and both one-sided images are the original dimensions truncated
+at \(n\). The same holds for the full additive projection.
+\item Every \(K'\)-generic point of \(V'\) is \(K_0\)-generic in \(V\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take \(\xi\in V\) generic over \(K_0\), listing all \(2n\) coordinates.
+Such points exist since \(K_0\) has finite transcendence degree and
+\(\C\) has infinite transcendence degree. Put \(h=d-n\), let
+\(\Lambda\) be an \(h\times2n\) matrix with entries algebraically
+independent over \(K_0(\xi)\), and set \(c=\Lambda\xi\).
+Take \(K'=\acl K_0(\Lambda,c)\) and let \(V'\) be the locus of \(\xi\)
+over \(K'\), extended to \(\C\).
+
+For any tuple \(u\) of rational functions of \(\xi\) over \(K_0\), put
+\(b=\td_{K_0}(u)\). The rows of \(\Lambda\) give
+\begin{equation}\label{eq:cut}
+       \td_{K_0(u,\Lambda)}(c)=\min(h,d-b).
+\end{equation}
+Indeed, while some coordinate of \(\xi\) is transcendental over the
+field generated by \(K_0,u\) and the previous rows and values, a new
+generic linear form on \(\xi\) is transcendental over that field with
+the new row adjoined. To see this, take a derivation killing the old
+field and nonzero on that coordinate, using a transcendence basis
+in characteristic zero. Extend it by zero on the new independent
+coefficients. The derivative of the new value is a nonzero linear
+form in those coefficients. Thus each row consumes exactly one
+remaining transcendence degree until none remains. Unused rows are
+independent throughout.
+
+Using \eqref{eq:cut} first with \(u\) empty and then with any projected
+tuple gives
+\[
+    \td_{K'}(u)=b+\min(h,d-b)-h=\min(n,b).
+\]
+In particular \(\dim V'=n\), by taking \(u=\xi\). The same choice of
+\(\Lambda\) works for all projections since their functions belong
+to \(K_0(\xi)\).
+
+If \(\xi'\) is \(K'\)-generic in \(V'\), then
+\(\td_{K_0}(\xi',\Lambda,c)=n+2nh+h\).
+But \(c=\Lambda\xi'\) on the slice. Adjoining \(\Lambda\) to \(\xi'\)
+adds at most \(2nh\), whence \(\td_{K_0}(\xi')\ge n+h=d\).
+The opposite inequality follows from \(\xi'\in V\).
+\end{proof}
+
+Thus slicing preserves freedom, rotundity, \(p\), and precisely the
+proper critical spaces. In particular it preserves the flags used in
+Corollary~\ref{cor:flags}.
+
+\subsection{Taking a critical base and a strict fibre}
+We prove Theorem~\ref{th:main} and Corollary~\ref{cor:flags} together
+by induction on \(n\). By Lemma~\ref{lm:slice} we can take \(d=n\).
+If \(V\) is strict, the cases \(p=1,n\) were proved in
+Sections~\ref{s:annuli} and~\ref{s:grid}. In the flag case a strict
+variety has \(n\le2\), so one of these two cases applies. This also
+starts the induction.
+
+Otherwise choose a maximal proper critical space \(I\), using the
+penultimate member of the given maximal flag when working under the
+flag hypothesis. Write \(r=\dim I\), \(k=n-r\). Complete an integral
+basis of \(I\cap\Z^n\) to a unimodular matrix. The induced change
+of both coordinate groups preserves the graph and is invertible
+over \(\Q\). We can therefore take \(I\) to be the first \(r\) rows.
+Let \(B=\overline{\ph_I(V)}\). This variety is free and rotund of
+dimension \(r\), by restriction of the row conditions.
+
+For \(p=1\), the additive image of \(B\) has dimension one by freedom.
+For \(p=n\) it has dimension \(r\). In the flag case the prefix
+ending at \(I\) gives the required maximal flag for \(B\).
+Choose \(A,K\) as in Lemma~\ref{lm:base} for the original problem.
+Induction supplies an exponential point \(b\in B\) generic over \(K\).
+The actual image contains a nonempty \(K\)-open subset of \(B\),
+so the fibre at \(b\) is nonempty.
+
+Put \(K_1=\acl K(b)\). Take any irreducible component \(W\) of the
+fibre in the remaining \(k\) coordinate pairs, over \(K_1\), and
+extend to \(\C\). It has dimension \(k\). For each residual row
+space \(J\le\Q^k\),
+\begin{equation}\label{eq:critical}
+                 d_W(J)=d_V(I\oplus J)-r .
+\end{equation}
+Indeed \(K(b)\) identifies with the function field of \(B\).
+Each geometric generic component comes from extending that field
+algebraically. Its generic point together with \(b\) is generic in
+\(V\) over \(K\). Equivalently the original generic fibre is integral,
+and the minimal primes after algebraic extension contract to zero
+by flatness. Taking transcendence degrees of the first block together
+with the \(J\)-coordinates gives \eqref{eq:critical}. In particular
+a \(K\)-closed condition containing \(\{b\}\times W\) holds on \(V\).
+
+By maximality of \(I\), \(W\) is strict. If \(k\ge2\), every rank-one
+paired image has dimension two, which implies freedom. When \(p=1\)
+the residual additive dimension is at most one. When \(p=n\) it is
+\(k\), because the first \(r\) additive coordinates have transcendence
+degree \(r\) and \(b\) is algebraic over them over \(K\). In the flag
+case \(k\le2\). Hence whenever \(W\) is free, induction over \(K_1\)
+provides a generic exponential point on \(W\). Concatenating gives
+transcendence degree \(r+k=n\) over \(K\).
+
+\subsection{The possible fixed coordinate in rank one}
+It remains to treat \(k=1\) with \(W\) nonfree. Such an irreducible
+closed curve is an entire coordinate line with one coordinate fixed.
+If the additive coordinate is fixed, append its exponential. If the
+multiplicative coordinate is fixed, append any logarithm of it.
+Denote the resulting point by \((z,e^z)\).
+
+The first \(r\) additive coordinates are independent modulo \(A\)
+by genericity of \(b\) and additive freedom of \(B\). Any new
+dependence would give an integral row \(m\) with last entry nonzero
+and \(mz=\alpha\in A\). In the additive-fixed case the equation
+\(mz=\alpha\) holds on the entire component over \(b\). In the
+multiplicative-fixed case \(y^m=e^\alpha\) holds there. Either is a
+\(K\)-closed condition, hence holds on \(V\) by the generic fibre
+argument, contradicting freedom. Thus the total rank modulo \(A\)
+is \(n\), and \eqref{eq:relative} gives genericity.
+
+Undoing the unimodular change, the slice and the translation proves
+Theorem~\ref{th:main} and the flag assertion. For \(n=3\) any proper
+critical space splits the rank into steps of size at most two, and
+for \(n\le2\) this bound is automatic. This proves
+Corollary~\ref{cor:flags}. \hfill\(\square\)
+
+\section[Formal statements]{Formal statements and proof dependencies}\label{s:lean}
+
+The companion development~\cite{SEAC} uses Lean~4.36.0 and mathlib,
+with the curve argument importing~\cite{EAC}. The formal conclusion
+\leanref{Statement}{Strong} includes both the vanishing criterion
+and the transcendence degree in \eqref{eq:goal}. The following entries
+are in the namespace \texttt{SEAC}. Each link points to the corresponding
+source at a fixed revision.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Statement & Explicit external hypotheses in Lean\\
+\midrule
+\leanref{Dominant}{seac\_dominant} & Schanuel's inequality \scineq\\
+\leanref{Curves}{seac\_curve} & \scineq, the denominator theorem (A) and Laurent's bound (B)\\
+\leanref{Curves}{seac\_ends} & The same three hypotheses for the disjunction\\
+\leanref{Curves}{seac\_flag\_jumps\_le\_two} & The same three hypotheses for Corollary~\ref{cor:flags}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The hypotheses are theorem arguments. Their precise types are
+\leanref{RelFields}{Rel.SC}, \leanref{FiniteRankSources}{FiniteRank.Gunaydin}
+and \leanref{FiniteRankSources}{FiniteRank.LaurentII}. The development
+does not import a proof of \scineq. The constant-coefficient assertion
+used in Section~\ref{s:finite} is derived from (B).
+
+Some intermediate proofs differ. Section~\ref{s:uniform} uses
+\cite[Theorem 11.4]{BK} for brevity. The Lean development proves the
+uniform conclusion it needs internally in \leanref{Ax}{Ax.uniform\_all}.
+For Section~\ref{s:annuli}, \leanref{Curve}{Curve.candidate\_annuli}
+uses the annular construction of~\cite{EAC}. Its lower bound \(cR^b\)
+and radius bound \(CR^B\), with \(0<b\le B\), already suffice against
+Proposition~\ref{prop:finite}. The analytic argument here gives a
+common exponent. In the dominant case \leanref{PlaneCover}{Pos.cover\_plane}
+and \leanref{AvoidBad}{Geo.avoid\_bad} implement the direction bound and
+avoidance, using bounds smaller than every positive power where sufficient.
+
+The prime-ideal formulations \leanref{Ideal}{ideal\_dominant} and
+\leanref{CurveIdeal}{ideal\_curve} use the additive coordinates first,
+as in this paper. The internal coordinate function in~\cite{EAC} has
+the opposite order. The change is made by an explicit permutation
+before evaluating polynomials.
+
+\medskip\noindent
+\textbf{AI assistance.} OpenAI Codex assisted with the formalisation,
+the organisation of the mathematical arguments and the preparation
+of the manuscript.
+
+\clearpage
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\markboth{References}{References}
+\setlength{\itemsep}{.56em}
+\setlength{\parskip}{0pt}
+
+\bibitem{AKM}
+V.~Aslanyan, J.~Kirby and V.~Mantova.
+\href{https://doi.org/10.1093/imrn/rnab340}{A geometric approach to some
+systems of exponential equations}.
+\emph{Int. Math. Res. Not. IMRN} \textbf{2023} (2023), no.~5, 4046--4081.
+\href{https://arxiv.org/abs/2105.12679}{arXiv:2105.12679}.
+
+\bibitem{Bays}
+M.~Bays.
+\href{https://arxiv.org/abs/2610.27963}{SEAC from EAC modulo Schanuel:
+reduction to algebraic exponentials}.
+Preprint, arXiv:2610.27963 (2026).
+
+\bibitem{BK}
+M.~Bays and J.~Kirby.
+\href{https://doi.org/10.2140/ant.2018.12.493}{Pseudo-exponential maps,
+variants, and quasiminimality}.
+\emph{Algebra Number Theory} \textbf{12} (2018), no.~3, 493--549.
+
+\bibitem{BM}
+W.~D.~Brownawell and D.~Masser.
+\href{https://doi.org/10.1112/jlms.12014}{Zero estimates with moving targets}.
+\emph{J. Lond. Math. Soc.} (2) \textbf{95} (2017), 441--454.
+
+\bibitem{DFT}
+P.~D'Aquino, A.~Fornasiero and G.~Terzo.
+\href{https://doi.org/10.1007/s11856-021-2141-1}{A weak version of the
+strong exponential closure}.
+\emph{Israel J. Math.} \textbf{242} (2021), 697--705.
+\href{https://arxiv.org/abs/1909.10241}{arXiv:1909.10241}.
+
+\bibitem{Gun}
+A.~G\"unayd{\i}n.
+\href{https://doi.org/10.1142/S1793042112500820}{Rational solutions of
+polynomial-exponential equations}.
+\emph{Int. J. Number Theory} \textbf{8} (2012), 1391--1399.
+\href{https://arxiv.org/abs/1110.6405}{arXiv:1110.6405}.
+
+\bibitem{Lau}
+M.~Laurent.
+\href{https://www.numdam.org/item/AST_1987__147-148__121_0/}{\'Equations
+exponentielles polyn\^omes et suites r\'ecurrentes lin\'eaires}.
+\emph{Ast\'erisque} \textbf{147--148} (1987), 121--139.
+
+\bibitem{Man}
+V.~Mantova.
+\href{https://doi.org/10.1112/blms/bdv096}{Polynomial-exponential equations
+and Zilber's conjecture}.
+\emph{Bull. Lond. Math. Soc.} \textbf{48} (2016), 309--320.
+\href{https://arxiv.org/abs/1402.0685}{arXiv:1402.0685}.
+
+\bibitem{MM}
+V.~Mantova and D.~Masser.
+\href{https://doi.org/10.1112/plms.12627}{Polynomial-exponential equations
+--- some new cases of solvability}.
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{129} (2024), no.~4, e12627.
+\href{https://arxiv.org/abs/2303.05592}{arXiv:2303.05592}.
+
+\bibitem{OAI}
+OpenAI.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{Schanuel's conjecture}.
+OpenAI Math Release preprint, 11 December 2026.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}{Statement in Lean}.
+
+\bibitem{Zil}
+B.~Zilber.
+\href{https://doi.org/10.1016/j.apal.2004.07.001}{Pseudo-exponentiation on
+algebraically closed fields of characteristic zero}.
+\emph{Ann. Pure Appl. Logic} \textbf{132} (2005), 67--95.
+
+\bibitem{EAC}
+\href{\eacurl/tree/\eacsha}{\emph{model-theory-lean-EAC21}}.
+Lean source for the relative hypersurface argument, revision
+\texttt{f427906ba88a}.
+
+\bibitem{SEAC}
+\href{\seacurl/tree/\seacsha}{\emph{model-theory-lean-SEAC}}.
+Lean source for the two additive dimensions, revision
+\texttt{54f48db62e7f}. See also the
+\href{\seacurl/blob/\seacsha/docs/References.md}{external hypotheses}
+and the \href{\seacurl/blob/\seacsha/docs/Proofs.md}{proof guide}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
